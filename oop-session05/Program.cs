@@ -1,4 +1,5 @@
-﻿using System.Reflection.Metadata;
+using System;
+using System.Reflection.Metadata;
 
 namespace oop_session05
 {
@@ -21,7 +22,6 @@ namespace oop_session05
             //copying an object we need to make a copy same values at an another object
             //copyong an reference we hold same object but with aliace name any changes at one it make at anothe object we have 2 names to the same value at memory  
             #endregion
-
 
             #region Question 2
             // Q2 Shallow Copy vs Deep Copy
@@ -75,7 +75,6 @@ namespace oop_session05
 
             //after type add 'this '
 
-
             //c) Where must an extension method be declared?
 
             //Inside a top-level static class, as a public static method with 'this' on the first parameter (and in scope via using).
@@ -83,11 +82,6 @@ namespace oop_session05
             //d) Can an extension method access private members of the class it extends?
 
             //No. It is compiled as an external static call, so it cannot access private members of the extended type.
-
-
-
-
-
             #endregion
 
             #region Question 5
@@ -97,12 +91,100 @@ namespace oop_session05
 
             //b) Why would a developer split one class into multiple files? 
             // Separate generated code from hand-written code, reduce merge conflicts in teams, and organize large classes.
-            
+
             //c) What is a Partial Method?
             // A method inside a partial type whose declaration can be separated from its implementation (often used as a hook).
-            
+
             //d) What happens if a declared partial method has no implementation?
             // Classic void/no-modifier partial methods are removed with their calls (no error); explicit access/non-void ones cause a compile error.
+            #endregion
+
+            #region Part 02 — Practical
+            DeliveryUtilities.PrintSystemTitle();
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Creating Shipments...");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+
+            Shipment s1 = new StandardShipment("SH001", "Books", 3m, 50m)
+            {
+                deliveryAddress = new DeliveryAddress(10, "Tahrir", "Cairo")
+            };
+            Console.WriteLine("Standard Shipment Created");
+
+            Shipment s2 = new ExpressShipment("SH002", "Laptop", 2m, 60m, 25m)
+            {
+                deliveryAddress = new DeliveryAddress(15, "Corniche", "Alexandria")
+            };
+            Console.WriteLine("Express Shipment Created");
+
+            Shipment s3 = new InternationalShipment("SH003", "Sensors", 8m, 120m, "Germany", 200m)
+            {
+                deliveryAddress = new DeliveryAddress(22, "Dokki", "Giza")
+            };
+            Console.WriteLine("International Shipment Created");
+
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+
+            // Reference assignment vs CopyShipment()
+            DeliveryUtilities.PrintSystemTitle("Object Copying");
+            Shipment shipment2 = s1;
+            Console.WriteLine($"Original Shipment  : {s1.TrackingCode}");
+            Console.WriteLine($"Assigned Shipment  : {shipment2.TrackingCode}");
+            Console.WriteLine($"Same Object : {ReferenceEquals(s1, shipment2)}");
+
+            // Shallow Copy
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine("Shallow Copy");
+            Console.WriteLine("------------------------------------------");
+            Shipment shallow = s1.ShallowCopy();
+            Console.WriteLine($"Original Shipment Address : {s1.deliveryAddress.City}");
+            Console.WriteLine($"Copied Shipment Address   : {shallow.deliveryAddress.City}");
+            Console.WriteLine("Changing copied shipment address...");
+            shallow.deliveryAddress = new DeliveryAddress(10, "Tahrir", "Giza");
+            Console.WriteLine($"Original Shipment Address : {s1.deliveryAddress.City}");
+            Console.WriteLine($"Copied Shipment Address   : {shallow.deliveryAddress.City}");
+            Console.WriteLine($"Same Shipment Object : {ReferenceEquals(s1, shallow)}");
+
+            // Deep Copy
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine("Deep Copy");
+            Console.WriteLine("------------------------------------------");
+            Shipment deep = s1.DeepCopy();
+            Console.WriteLine($"Original Shipment Address : {s1.deliveryAddress.City}");
+            Console.WriteLine($"Copied Shipment Address   : {deep.deliveryAddress.City}");
+            Console.WriteLine("Changing copied shipment address...");
+            deep.deliveryAddress = new DeliveryAddress(99, "Nasr", "Cairo");
+            Console.WriteLine($"Original Shipment Address : {s1.deliveryAddress.City}");
+            Console.WriteLine($"Copied Shipment Address   : {deep.deliveryAddress.City}");
+            Console.WriteLine($"Same Shipment Object : {ReferenceEquals(s1, deep)}");
+
+            // Extension Methods
+            DeliveryUtilities.PrintSystemTitle("Extension Methods");
+            Console.WriteLine(s1.GetSummary());
+            Console.WriteLine(s2.GetSummary());
+            Console.WriteLine(s3.GetSummary());
+            Console.WriteLine();
+            Console.WriteLine($"SH001 Is Delivered : {s1.IsDelivered()}");
+            Console.WriteLine($"SH003 Is Delivered : {s3.IsDelivered()}");
+
+            // Tracking Status & Partial Method
+            DeliveryUtilities.PrintSystemTitle("Tracking Status");
+            s2.UpdateTrackingStatus("Out For Delivery");
+            Console.WriteLine();
+
+            DeliveryUtilities.PrintSystemTitle("Static Utilities");
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine("Delivery Center");
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+
+            DeliveryUtilities.PrintSystemTitle("Partial Method");
+            s3.UpdateTrackingStatus("Delivered");
+            Console.WriteLine();
+
+            DeliveryUtilities.PrintSystemTitle("Assignment Completed");
             #endregion
         }
     }

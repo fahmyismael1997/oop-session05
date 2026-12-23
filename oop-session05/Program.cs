@@ -85,9 +85,24 @@ namespace oop_session05
             //No. It is compiled as an external static call, so it cannot access private members of the extended type.
 
 
-             
 
 
+
+            #endregion
+
+            #region Question 5
+            // Q5 Partial Classes and Partial Methods
+            //a) What is a Partial Class?
+            // A class definition split across multiple files/parts using 'partial' and merged into one type at compile time.
+
+            //b) Why would a developer split one class into multiple files? 
+            // Separate generated code from hand-written code, reduce merge conflicts in teams, and organize large classes.
+            
+            //c) What is a Partial Method?
+            // A method inside a partial type whose declaration can be separated from its implementation (often used as a hook).
+            
+            //d) What happens if a declared partial method has no implementation?
+            // Classic void/no-modifier partial methods are removed with their calls (no error); explicit access/non-void ones cause a compile error.
             #endregion
         }
     }

@@ -42,6 +42,26 @@
             //e) Give one situation where Deep Copy would be safer than Shallow Copy.
             //To have a completely separate version from the original that I can edit without affecting another version
             #endregion
+
+            #region Quesion 3
+            //Q3 Static Members
+            //a) What is a static field, and how is it different from an instance field ?
+
+            //static field is a field shard on the class and any object instance from this class and can access with name class only ,After once object is created
+
+            //b) What is a static method? Can a static method directly access instance members?
+
+            // A static method belongs to the class whether an instance exists or not, and is best called via the class name.
+            // A static method cannot directly access instance members it can only directly access static members (fields and methods).
+
+            //c) What is a static constructor, and when is it executed ?
+
+            //static constractor is a static member at class is Run on the once of class we need it if we need to assing initiel value to static member 
+
+            //d) What is a static class? Can you create an object from a static class?
+
+            // A static class is a helper/utility class that can only contain static members and cannot be instantiated (no objects can be created from it). Example: Math.
+            #endregion
         }
     }
 }

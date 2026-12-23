@@ -1,4 +1,6 @@
-﻿namespace oop_session05
+﻿using System.Reflection.Metadata;
+
+namespace oop_session05
 {
     internal class Program
     {
@@ -61,6 +63,31 @@
             //d) What is a static class? Can you create an object from a static class?
 
             // A static class is a helper/utility class that can only contain static members and cannot be instantiated (no objects can be created from it). Example: Math.
+            #endregion
+
+            #region Question 4
+            //Q4 Extension Methods
+            //a) What is an Extension Method?
+
+            //An extension method adds new behavior to an existing type without modifying it or inheriting from it
+
+            //b) What keyword must be used in the first parameter of an extension method?
+
+            //after type add 'this '
+
+
+            //c) Where must an extension method be declared?
+
+            //Inside a top-level static class, as a public static method with 'this' on the first parameter (and in scope via using).
+
+            //d) Can an extension method access private members of the class it extends?
+
+            //No. It is compiled as an external static call, so it cannot access private members of the extended type.
+
+
+             
+
+
             #endregion
         }
     }
